@@ -31,7 +31,7 @@ python3 -m http.server 8000
 
 ### Custom domain (optional)
 
-Add a `CNAME` file containing the domain (e.g. `olehhrynyk.com`), point the domain's DNS at
+Add a `CNAME` file containing the domain (e.g. `example.com`), point the domain's DNS at
 GitHub Pages (A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
 `185.199.111.153`, or a `CNAME` record to `<username>.github.io` for a subdomain), then enable
 **Enforce HTTPS** in Settings → Pages.
