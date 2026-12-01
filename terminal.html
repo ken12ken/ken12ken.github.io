@@ -413,7 +413,7 @@
       run: () => printHTML(renderSDLC()),
     },
     docai: {
-      desc: 'document processing & speech AI',
+      desc: 'AI document processing & speech AI',
       run: () => printHTML(renderDocAI()),
     },
     semantics: {
@@ -578,7 +578,7 @@
 <div class="svc">
   <span class="b">ai</span><span class="muted">AI application development — RAG, agents &amp; agentic apps</span>
   <span class="b">sdlc</span><span class="muted">AI SDLC &amp; spec-driven development</span>
-  <span class="b">docai</span><span class="muted">Intelligent document processing &amp; speech AI</span>
+  <span class="b">docai</span><span class="muted">AI document processing &amp; speech AI</span>
   <span class="b">semantics</span><span class="muted">Semantic modelling, ontologies &amp; knowledge graphs</span>
   <span class="b">consulting</span><span class="muted">Data &amp; AI strategy, governance &amp; transformation</span>
   <span class="b">architecture</span><span class="muted">Enterprise, solution &amp; cloud platform architecture</span>
@@ -664,7 +664,8 @@ ${foot ? `<div class="line">&nbsp;</div><div class="line dim">${foot}</div>` : '
        'AI agents &amp; agentic workflows <span class="dim">(LangChain, AutoGen, Flowise, n8n, RAGFlow)</span>',
        'prompt engineering, tuning &amp; fine-tuning',
        'federated learning on AWS',
-       'models: <span class="dim">Claude · GPT · Gemini · Nano Banana · Grok</span>'], CTA);
+       'open-weight models &amp; AI at the edge',
+       'models: <span class="dim">Anthropic · OpenAI · Antigravity · Grok / Grok Build</span>'], CTA);
   }
   function renderSDLC() {
     return section('AI SDLC &amp; spec-driven development',
@@ -676,9 +677,10 @@ ${foot ? `<div class="line">&nbsp;</div><div class="line dim">${foot}</div>` : '
        'AIOps for AI in production'], CTA);
   }
   function renderDocAI() {
-    return section('Intelligent document processing &amp; speech AI',
+    return section('AI document processing &amp; speech AI',
       ['Turn documents and conversations into structured, usable data.'],
-      ['IDP with <span class="dim">AWS Textract &amp; Azure Document Intelligence</span>',
+      ['AI document processing with LLMs &amp; vision models',
+       'IDP with <span class="dim">AWS Textract &amp; Azure Document Intelligence</span>',
        'structured &amp; unstructured document pipelines',
        'speech-to-text &amp; text-to-speech <span class="dim">(Whisper)</span>',
        'real-time voice apps <span class="dim">(OpenAI Realtime API)</span>',
@@ -716,7 +718,7 @@ ${foot ? `<div class="line">&nbsp;</div><div class="line dim">${foot}</div>` : '
 <div class="line">and leave with a plan you can execute.</div>
 <div class="line">&nbsp;</div>
 <div class="line"><span class="b">Agenda</span></div>
-<div class="line">  <span class="ok">01</span> landscape &amp; reality check <span class="dim">— Claude, GPT, Gemini, Grok</span></div>
+<div class="line">  <span class="ok">01</span> landscape &amp; reality check <span class="dim">— Anthropic, OpenAI, Antigravity, Grok, open-weight</span></div>
 <div class="line">  <span class="ok">02</span> use-case discovery <span class="dim">— agents, RAG, document &amp; speech AI</span></div>
 <div class="line">  <span class="ok">03</span> readiness &amp; risk <span class="dim">— data, security, compliance, build vs buy</span></div>
 <div class="line">  <span class="ok">04</span> AI in your SDLC <span class="dim">— spec-driven delivery, live</span></div>
@@ -746,12 +748,14 @@ ${foot ? `<div class="line">&nbsp;</div><div class="line dim">${foot}</div>` : '
     return `
 <div class="line"><span class="comment"># ecosystem.yaml — vendor-neutral</span></div>
 <div class="kv" style="margin-top:6px">
-  <div class="k">ai_models</div><div class="v">Claude · GPT · Gemini · Nano Banana · Grok</div>
+  <div class="k">ai_models</div><div class="v">Anthropic · OpenAI · Antigravity · Grok / Grok Build</div>
+  <div class="k">open_and_edge</div><div class="v">open-weight models · AI at the edge</div>
   <div class="k">cloud</div><div class="v">AWS · Azure · GCP · Alibaba Cloud · hybrid · on-prem</div>
   <div class="k">agentic</div><div class="v">LangChain · AutoGen · Flowise · n8n · RAGFlow</div>
   <div class="k">spec_driven</div><div class="v">Kiro · Spec Kit · OpenSpec</div>
   <div class="k">ai_quality</div><div class="v">DeepEval · LangSmith · Langfuse</div>
-  <div class="k">doc_voice</div><div class="v">Textract · Azure Document Intelligence · Whisper · OpenAI Realtime</div>
+  <div class="k">doc_ai</div><div class="v">LLM &amp; vision-model extraction · Textract · Azure Document Intelligence</div>
+  <div class="k">speech_ai</div><div class="v">Whisper · OpenAI Realtime API</div>
 </div>`;
   }
 
