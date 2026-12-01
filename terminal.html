@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>oleh@hrynyk:~</title>
+<meta name="description" content="Oleh Hrynyk — interactive terminal homepage." />
+<meta property="og:title" content="Oleh Hrynyk — Data/IT Architect &amp; Consultant" />
+<meta property="og:description" content="Oleh Hrynyk — interactive terminal homepage." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0b0d10" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b0d10%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2720%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23b6f36a%27%3E~%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0e1116;
+    --bg-chrome: #1a1f27;
+    --bg-soft:   #161b22;
+    --border:    #242a33;
+    --fg:        #d1d5da;
+    --fg-dim:    #7d8590;
+    --fg-muted:  #545c66;
+    --accent:    #7ee3b8;   /* mint prompt */
+    --cyan:      #79c0ff;
+    --yellow:    #f0c674;
+    --magenta:   #d2a8ff;
+    --red:       #ff7b72;
+    --blue:      #6cb6ff;
+    --link:      #79c0ff;
+    --selection: #2a4055;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { background: #07090c; }
+  body {
+    min-height: 100vh;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--fg);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(124,227,184,0.04), transparent 60%),
+      radial-gradient(900px 500px at 0% 110%, rgba(121,192,255,0.04), transparent 60%),
+      #07090c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  ::selection { background: var(--selection); color: #fff; }
+
+  .term {
+    width: 100%;
+    max-width: 880px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.04) inset,
+      0 30px 80px -20px rgba(0,0,0,0.6),
+      0 10px 30px -10px rgba(0,0,0,0.5);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: min(82vh, 720px);
+  }
+
+  /* Window chrome */
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, #1d232c 0%, #161b22 100%);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .lights { display: flex; gap: 8px; }
+  .light {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #3a4150;
+    box-shadow: 0 0 0 0.5px rgba(0,0,0,0.4) inset;
+  }
+  .light.r { background: #ff5f57; }
+  .light.y { background: #febc2e; }
+  .light.g { background: #28c840; }
+  .tabs { display: flex; gap: 4px; margin-left: 8px; flex: 1; min-width: 0; }
+  .tab {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-bottom-color: var(--bg);
+    border-radius: 6px 6px 0 0;
+    font-size: 12px;
+    color: var(--fg);
+    margin-bottom: -11px;
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .meta {
+    margin-left: auto;
+    color: var(--fg-muted);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Body */
+  .screen {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 22px 22px;
+    scroll-behavior: smooth;
+  }
+  .screen::-webkit-scrollbar { width: 10px; }
+  .screen::-webkit-scrollbar-track { background: transparent; }
+  .screen::-webkit-scrollbar-thumb { background: #242a33; border-radius: 10px; border: 2px solid var(--bg); }
+  .screen::-webkit-scrollbar-thumb:hover { background: #2f3742; }
+
+  .line { white-space: pre-wrap; word-break: break-word; }
+  .line + .line { margin-top: 0; }
+  .block { margin: 6px 0 14px; }
+  .block.tight { margin: 2px 0 8px; }
+
+  /* Prompt */
+  .ps1 {
+    display: inline-flex; align-items: baseline; gap: 0;
+    font-weight: 500;
+  }
+  .ps1 .user   { color: var(--accent); }
+  .ps1 .at     { color: var(--fg-muted); }
+  .ps1 .host   { color: var(--cyan); }
+  .ps1 .colon  { color: var(--fg-muted); }
+  .ps1 .path   { color: var(--magenta); }
+  .ps1 .arrow  { color: var(--accent); margin: 0 8px 0 6px; }
+  .ps1 .git    { color: var(--yellow); margin-left: 8px; font-style: normal; }
+
+  .cmd { color: #fff; }
+  .arg { color: var(--yellow); }
+  .flag { color: var(--magenta); }
+  .comment { color: var(--fg-muted); }
+  .ok { color: var(--accent); }
+  .warn { color: var(--yellow); }
+  .err { color: var(--red); }
+  .b   { color: #fff; font-weight: 600; }
+  .dim { color: var(--fg-dim); }
+  .muted { color: var(--fg-muted); }
+  a, .link {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(121,192,255,0.35);
+  }
+  a:hover { color: #a5d0ff; border-bottom-color: rgba(121,192,255,0.8); }
+
+  /* Input row */
+  .input-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+  }
+  .input-row .ps1 { flex: none; }
+  .editor {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: #fff;
+    font: inherit;
+    caret-color: transparent;
+    padding: 0;
+    margin: 0;
+    min-width: 1ch;
+  }
+  .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    background: var(--accent);
+    margin-left: 1px;
+    transform: translateY(2px);
+    animation: blink 1.05s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Tables / lists */
+  .kv { display: grid; grid-template-columns: 14ch 1fr; gap: 4px 16px; }
+  .kv .k { color: var(--fg-dim); }
+  .kv .v { color: var(--fg); }
+
+  .pill {
+    display: inline-block;
+    padding: 0 7px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--fg-dim);
+    background: rgba(255,255,255,0.02);
+    margin-right: 4px;
+  }
+  .pill.mint { color: var(--accent); border-color: rgba(126,227,184,0.3); background: rgba(126,227,184,0.06); }
+  .pill.cyan { color: var(--cyan); border-color: rgba(121,192,255,0.3); background: rgba(121,192,255,0.06); }
+  .pill.yellow { color: var(--yellow); border-color: rgba(240,198,116,0.3); background: rgba(240,198,116,0.06); }
+  .pill.magenta { color: var(--magenta); border-color: rgba(210,168,255,0.3); background: rgba(210,168,255,0.06); }
+
+  .ascii {
+    color: var(--accent);
+    line-height: 1.15;
+    font-size: 12px;
+    text-shadow: 0 0 12px rgba(126,227,184,0.15);
+  }
+
+  hr.rule {
+    border: 0;
+    border-top: 1px dashed var(--border);
+    margin: 10px 0;
+  }
+
+  .hint {
+    color: var(--fg-muted);
+    font-size: 12px;
+  }
+  .hint kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--bg-soft);
+    color: var(--fg-dim);
+    font-family: inherit;
+    font-size: 11px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    body { padding: 0; }
+    .term { border-radius: 0; border-left: 0; border-right: 0; height: 100vh; max-width: 100%; }
+    .meta { display: none; }
+    .tab { font-size: 11px; padding: 4px 8px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .kv { grid-template-columns: 11ch 1fr; gap: 2px 12px; }
+    .screen { padding: 14px 14px 18px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="term" id="term" role="application" aria-label="Terminal">
+  <div class="chrome">
+    <div class="lights" aria-hidden="true">
+      <span class="light r"></span>
+      <span class="light y"></span>
+      <span class="light g"></span>
+    </div>
+    <div class="tabs">
+      <div class="tab"><span class="dot"></span><span>oleh@hrynyk: ~</span></div>
+    </div>
+    <div class="meta" id="clock">— zsh — 100×32</div>
+  </div>
+
+  <div class="screen" id="screen" tabindex="0">
+    <!-- output renders here -->
+    <div id="out"></div>
+    <div class="input-row" id="inputRow" hidden>
+      <span class="ps1">
+        <span class="user">oleh</span><span class="at">@</span><span class="host">hrynyk</span><span class="colon">:</span><span class="path">~</span>
+        <span class="git">git:(<span style="color:var(--accent)">main</span>)</span>
+        <span class="arrow">❯</span>
+      </span>
+      <span style="position:relative;flex:1;display:flex;align-items:baseline;">
+        <input
+          id="editor"
+          class="editor"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          aria-label="Terminal input"
+        />
+        <span class="caret" id="caret" aria-hidden="true"></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const out      = document.getElementById('out');
+  const inputRow = document.getElementById('inputRow');
+  const editor   = document.getElementById('editor');
+  const caret    = document.getElementById('caret');
+  const screen   = document.getElementById('screen');
+  const clockEl  = document.getElementById('clock');
+
+  // ---------- helpers ----------
+  const PS1 = `<span class="ps1">
+      <span class="user">oleh</span><span class="at">@</span><span class="host">hrynyk</span><span class="colon">:</span><span class="path">~</span>
+      <span class="git">git:(<span style="color:var(--accent)">main</span>)</span>
+      <span class="arrow">❯</span>
+    </span>`;
+
+  function el(html) {
+    const d = document.createElement('div');
+    d.innerHTML = html;
+    return d.firstElementChild;
+  }
+  function appendHTML(html) {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = html;
+    while (wrap.firstChild) out.appendChild(wrap.firstChild);
+    scrollDown();
+  }
+  function scrollDown() {
+    requestAnimationFrame(() => { screen.scrollTop = screen.scrollHeight; });
+  }
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  async function typeLine(html, opts = {}) {
+    // "Types out" a single line of HTML by progressively revealing visible text.
+    // For simplicity & reliability, we just append after a tiny delay per chunk.
+    const speed = opts.speed ?? 6;     // ms per char
+    const chunk = opts.chunk ?? 3;     // chars per tick
+    const node = el(`<div class="line"></div>`);
+    out.appendChild(node);
+    const text = html;
+    // Strip tags for counting only — we still set innerHTML at the end; for the
+    // typing illusion we reveal the wrapper width via visible text increments.
+    // Simpler: split on tag boundaries and reveal text nodes in pieces.
+    const tokens = tokenize(text);
+    let buffer = '';
+    for (const tk of tokens) {
+      if (tk.type === 'tag') {
+        buffer += tk.value;
+        node.innerHTML = buffer + '<span class="caret"></span>';
+      } else {
+        for (let i = 0; i < tk.value.length; i += chunk) {
+          buffer += tk.value.slice(i, i + chunk);
+          node.innerHTML = buffer + '<span class="caret"></span>';
+          scrollDown();
+          await sleep(speed);
+        }
+      }
+    }
+    node.innerHTML = buffer; // remove inline caret
+    scrollDown();
+    return node;
+  }
+
+  function tokenize(html) {
+    const tokens = [];
+    let i = 0;
+    while (i < html.length) {
+      if (html[i] === '<') {
+        const j = html.indexOf('>', i);
+        if (j === -1) { tokens.push({ type: 'text', value: html.slice(i) }); break; }
+        tokens.push({ type: 'tag', value: html.slice(i, j + 1) });
+        i = j + 1;
+      } else {
+        const j = html.indexOf('<', i);
+        const end = j === -1 ? html.length : j;
+        tokens.push({ type: 'text', value: html.slice(i, end) });
+        i = end;
+      }
+    }
+    return tokens;
+  }
+
+  function printLines(lines, cls = '') {
+    const html = lines.map(l => `<div class="line ${cls}">${l}</div>`).join('');
+    appendHTML(html);
+  }
+  function printHTML(html) {
+    appendHTML(`<div class="block">${html}</div>`);
+  }
+  function printPrompt(commandHTML) {
+    appendHTML(`<div class="line">${PS1} <span class="cmd">${commandHTML}</span></div>`);
+  }
+
+  // ---------- content ----------
+  const EMAIL = 'hello@olehhrynyk.com'; // placeholder; original was protected
+
+  const COMMANDS = {
+    help: {
+      desc: 'list available commands',
+      run: () => printHTML(renderHelp()),
+    },
+    about: {
+      desc: 'about Oleh',
+      run: () => printHTML(renderAbout()),
+    },
+    whoami: {
+      desc: 'short identity card',
+      run: () => printHTML(renderWhoami()),
+    },
+    training: {
+      desc: 'data architecture training program',
+      run: () => printHTML(renderTraining()),
+    },
+    hiring: {
+      desc: 'hiring data people — for TA teams',
+      run: () => printHTML(renderHiring()),
+    },
+    consulting: {
+      desc: 'data strategy & architecture consulting',
+      run: () => printHTML(renderConsulting()),
+    },
+    services: {
+      desc: 'list all services',
+      run: () => printHTML(renderServices()),
+    },
+    contact: {
+      desc: 'how to reach me',
+      run: () => printHTML(renderContact()),
+    },
+    social: {
+      desc: 'social & professional links',
+      run: () => printHTML(renderSocial()),
+    },
+    cv: {
+      desc: 'open my CV',
+      run: () => {
+        printHTML(`<div class="line">opening <span class="b">cv.pdf</span> in a new tab… <span class="ok">ok</span></div>`);
+        window.open('https://docs.google.com/document/d/1nlnDSUZu5z8SKlN_kz5za6weRl7jEG65/edit?usp=sharing&ouid=117466674260343764299&rtpof=true&sd=true', '_blank', 'noopener');
+      },
+    },
+    agenda: {
+      desc: 'training agenda (PDF)',
+      run: () => {
+        printHTML(`<div class="line">opening <span class="b">training-agenda.pdf</span> in a new tab… <span class="ok">ok</span></div>`);
+        window.open('https://docs.google.com/document/d/1_XQkuXIFDF7sS8foHrxCapotBgWtbOmK/edit?usp=sharing&ouid=117466674260343764299&rtpof=true&sd=true', '_blank', 'noopener');
+      },
+    },
+    ls: {
+      desc: 'list sections',
+      run: () => printHTML(renderLs()),
+    },
+    clear: {
+      desc: 'clear the screen',
+      run: () => { out.innerHTML = ''; },
+    },
+    banner: {
+      desc: 'show the welcome banner',
+      run: () => printHTML(renderBanner()),
+    },
+    date: {
+      desc: 'current date',
+      run: () => printHTML(`<div class="line">${new Date().toString()}</div>`),
+    },
+    echo: {
+      desc: 'echo arguments',
+      run: (args) => printHTML(`<div class="line">${escapeHTML(args.join(' '))}</div>`),
+    },
+    sudo: {
+      desc: '',
+      run: () => printHTML(`<div class="line err">Permission denied: nice try.</div>`),
+    },
+    exit: {
+      desc: 'exit (just kidding)',
+      run: () => printHTML(`<div class="line muted">// you can check out any time you like, but you can never leave.</div>`),
+    },
+  };
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  // ---------- renderers ----------
+  function renderBanner() {
+    return `
+<pre class="ascii line">   ___  _      _      _  _                       _
+  / _ \\| | ___| |__  | || |_ __ _   _ _ __  _   _| | __
+ | | | | |/ _ \\ '_ \\ | __ | '__| | | | '_ \\| | | | |/ /
+ | |_| | |  __/ | | || || | |  | |_| | | | | |_| |   &lt;
+  \\___/|_|\\___|_| |_||_||_|_|   \\__, |_| |_|\\__, |_|\\_\\
+                                |___/       |___/      </pre>
+<div class="line dim">  Data / IT Architect · Technology Consultant · Trainer</div>
+<div class="line dim">  18+ years across commercial & open-source · based in EU</div>
+<div class="line" style="margin-top:10px;white-space:normal"><span class="pill mint">consulting</span> <span class="pill cyan">training</span> <span class="pill yellow">mentoring</span> <span class="pill magenta">speaking</span></div>
+<div class="line hint" style="margin-top:14px">
+  type <kbd>help</kbd> to list commands · <kbd>ls</kbd> to see sections · <kbd>contact</kbd> to reach me
+</div>`;
+  }
+
+  function renderHelp() {
+    const rows = Object.entries(COMMANDS)
+      .filter(([, v]) => v.desc) // hide easter-eggs
+      .map(([name, v]) =>
+        `<div class="kv">
+          <div class="k"><span class="b">${name}</span></div>
+          <div class="v dim">${v.desc}</div>
+        </div>`).join('');
+    return `
+<div class="line"><span class="b">Available commands</span></div>
+<div style="margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 32px">${rows}</div>
+<div class="hint" style="margin-top:10px">tip: <kbd>↑</kbd>/<kbd>↓</kbd> for history · <kbd>Tab</kbd> to autocomplete</div>`;
+  }
+
+  function renderWhoami() {
+    return `
+<div class="kv">
+  <div class="k">name</div><div class="v b">Oleh Hrynyk</div>
+  <div class="k">role</div><div class="v">Data / IT Architect · Tech Consultant</div>
+  <div class="k">experience</div><div class="v">18+ years</div>
+  <div class="k">domains</div><div class="v">data architecture · strategy · platform · training</div>
+  <div class="k">stack</div><div class="v dim">commercial &amp; open-source · cloud-agnostic</div>
+  <div class="k">availability</div><div class="v"><span class="ok">●</span> open for new engagements</div>
+</div>`;
+  }
+
+  function renderAbout() {
+    return `
+<div class="line"><span class="comment"># about</span></div>
+<div class="line">Welcome. I'm a seasoned <span class="b">Data/IT Architect</span> and <span class="b">Technology Consultant</span></div>
+<div class="line">with 18+ years across diverse domains and technologies — both commercial</div>
+<div class="line">and open-source.</div>
+<div class="line">&nbsp;</div>
+<div class="line">My passion isn't just solving complex problems — it's <span class="b">empowering others</span></div>
+<div class="line">by sharing what I've learned. Whether you need solutions for a business</div>
+<div class="line">challenge or want to elevate your team's skills, I tailor consulting and</div>
+<div class="line">training to your context.</div>
+<div class="line">&nbsp;</div>
+<div class="line dim">→ run <span class="b" style="color:#fff">services</span> to see what I offer, or <span class="b" style="color:#fff">contact</span> to start a conversation.</div>`;
+  }
+
+  function renderServices() {
+    return `
+<div class="line"><span class="comment"># services</span></div>
+<hr class="rule" />
+<div class="line"><span class="b">[1] training</span> &nbsp;<span class="muted">— Data Architecture training for engineers &amp; beginner architects</span></div>
+<div class="line"><span class="b">[2] hiring</span>   &nbsp;<span class="muted">— Hiring data people, for Talent Acquisition teams</span></div>
+<div class="line"><span class="b">[3] consulting</span> <span class="muted">— Data Strategy, architecture &amp; technology consulting</span></div>
+<hr class="rule" />
+<div class="line dim">run any name above for details · e.g. <span class="b" style="color:#fff">training</span></div>`;
+  }
+
+  function renderTraining() {
+    return `
+<div class="line"><span class="comment"># Data Architecture training — for engineers &amp; beginner architects</span></div>
+<div class="line">&nbsp;</div>
+<div class="line">Ready to move from <span class="dim">engineering</span> → <span class="b">architecture &amp; consulting</span>?</div>
+<div class="line">I've made that jump and I know the gaps. The hardest part is getting</div>
+<div class="line">real-world experience — that's exactly what this program is for.</div>
+<div class="line">&nbsp;</div>
+<div class="line"><span class="b">What's inside</span></div>
+<div class="line">  <span class="ok">▸</span> business-first thinking &amp; communication</div>
+<div class="line">  <span class="ok">▸</span> the essential theory that actually shows up at work</div>
+<div class="line">  <span class="ok">▸</span> practical exercises aligned with what the market wants now</div>
+<div class="line">  <span class="ok">▸</span> mentorship through the leap into architect / consultant</div>
+<div class="line">&nbsp;</div>
+<div class="line">→ <a href="https://docs.google.com/document/d/1_XQkuXIFDF7sS8foHrxCapotBgWtbOmK/edit?usp=sharing&amp;ouid=117466674260343764299&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">get the agenda (PDF)</a> &nbsp;<span class="muted">or run <span class="b" style="color:#fff">agenda</span></span></div>`;
+  }
+
+  function renderHiring() {
+    return `
+<div class="line"><span class="comment"># Hiring data people — for Talent Acquisition teams</span></div>
+<div class="line">&nbsp;</div>
+<div class="line">In Talent Acquisition the challenge isn't attracting candidates — it's</div>
+<div class="line">identifying the ones that actually align with your culture and goals.</div>
+<div class="line">&nbsp;</div>
+<div class="line">This advanced program is for <span class="b">TA professionals</span> who want to sharpen</div>
+<div class="line">how they read and evaluate <span class="b">data-role</span> candidate profiles.</div>
+<div class="line">&nbsp;</div>
+<div class="line"><span class="b">You'll leave with</span></div>
+<div class="line">  <span class="ok">▸</span> a sharper signal on the traits that matter</div>
+<div class="line">  <span class="ok">▸</span> a vocabulary for the data discipline you can hold your own in</div>
+<div class="line">  <span class="ok">▸</span> a process that catches misalignment <span class="b">early</span>, not late</div>
+<div class="line">&nbsp;</div>
+<div class="line">→ run <span class="b" style="color:#fff">contact</span> to discuss a cohort for your team.</div>`;
+  }
+
+  function renderConsulting() {
+    return `
+<div class="line"><span class="comment"># Data strategy, architecture &amp; technology consulting</span></div>
+<div class="line">&nbsp;</div>
+<div class="line">Hi — as a seasoned data architect, I love turning IT and data challenges</div>
+<div class="line">into success stories. The approach is simple: <span class="b">understand your context</span>,</div>
+<div class="line">then build the solution <span class="b">together</span>.</div>
+<div class="line">&nbsp;</div>
+<div class="line"><span class="b">Engagements I take</span></div>
+<div class="line">  <span class="ok">▸</span> bespoke data strategy</div>
+<div class="line">  <span class="ok">▸</span> IT &amp; data architecture review and refinement</div>
+<div class="line">  <span class="ok">▸</span> technology selection &amp; platform design</div>
+<div class="line">  <span class="ok">▸</span> mentoring for in-house architects &amp; data leads</div>
+<div class="line">&nbsp;</div>
+<div class="line dim">→ <span class="b" style="color:#fff">contact</span> me to scope something for your business.</div>`;
+  }
+
+  function renderContact() {
+    return `
+<div class="line"><span class="comment"># contact</span></div>
+<div class="line">Let's connect and start the conversation. Pick whichever channel</div>
+<div class="line">works for you:</div>
+<div class="line">&nbsp;</div>
+<div class="kv">
+  <div class="k">email</div><div class="v"><a href="mailto:${EMAIL}">${EMAIL}</a></div>
+  <div class="k">linkedin</div><div class="v"><a href="https://www.linkedin.com/in/oleh-hrynyk-47020520/" target="_blank" rel="noopener">/in/oleh-hrynyk-47020520</a></div>
+  <div class="k">github</div><div class="v"><a href="https://github.com/olehhrynyk" target="_blank" rel="noopener">github.com/olehhrynyk</a></div>
+  <div class="k">cv</div><div class="v"><a href="https://docs.google.com/document/d/1nlnDSUZu5z8SKlN_kz5za6weRl7jEG65/edit?usp=sharing&amp;ouid=117466674260343764299&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">open CV (Google Doc)</a></div>
+</div>`;
+  }
+
+  function renderSocial() { return renderContact(); }
+
+  function renderLs() {
+    return `
+<div class="grid-2">
+  <div class="line"><span style="color:var(--cyan)">about/</span></div>
+  <div class="line"><span style="color:var(--cyan)">services/</span></div>
+  <div class="line">  <span style="color:var(--magenta)">training.md</span></div>
+  <div class="line">  <span style="color:var(--magenta)">hiring.md</span></div>
+  <div class="line">  <span style="color:var(--magenta)">consulting.md</span></div>
+  <div class="line"><span style="color:var(--cyan)">contact/</span></div>
+  <div class="line"><span style="color:var(--yellow)">cv.pdf</span></div>
+  <div class="line"><span style="color:var(--yellow)">training-agenda.pdf</span></div>
+</div>
+<div class="line dim" style="margin-top:8px">8 items · run any name (without extension) to read it</div>`;
+  }
+
+  // ---------- input handling ----------
+  const history = [];
+  let histIdx = -1;
+  let acceptingInput = false;
+
+  function focusInput() {
+    if (acceptingInput) editor.focus();
+  }
+
+  // Keep caret position visually attached to the end of the typed text.
+  // Simpler: hide native caret, render our own block caret AFTER the input value.
+  // We do this by using a hidden mirror to measure width.
+  const mirror = document.createElement('span');
+  mirror.style.cssText = 'visibility:hidden;white-space:pre;position:absolute;left:0;top:0;font:inherit;';
+  document.body.appendChild(mirror);
+  function syncCaret() {
+    mirror.textContent = editor.value || '';
+    const w = mirror.getBoundingClientRect().width;
+    caret.style.transform = `translate(${-((editor.clientWidth) - w)}px, 2px)`;
+    // Easier approach — just position with margin-left equal to text width:
+    caret.style.transform = `translateY(2px)`;
+    caret.style.marginLeft = (-(editor.clientWidth - w - 2)) + 'px';
+  }
+  // Actually the simplest: place caret right after input by absolute-positioning
+  // it. Let's instead redo with a simpler approach: render a single text node.
+
+  // Replace input strategy: use a contenteditable-style mirror of the text.
+  // Here we do it with input + caret-after-text via flex order.
+  function layoutCaret() {
+    mirror.style.fontFamily = getComputedStyle(editor).fontFamily;
+    mirror.style.fontSize   = getComputedStyle(editor).fontSize;
+    mirror.style.fontWeight = getComputedStyle(editor).fontWeight;
+    mirror.style.letterSpacing = getComputedStyle(editor).letterSpacing;
+    mirror.textContent = editor.value;
+    const w = mirror.getBoundingClientRect().width;
+    caret.style.position = 'absolute';
+    caret.style.left = (editor.getBoundingClientRect().left - editor.parentElement.getBoundingClientRect().left + w) + 'px';
+    caret.style.top  = '0px';
+  }
+
+  editor.addEventListener('input', layoutCaret);
+  window.addEventListener('resize', layoutCaret);
+
+  editor.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      runLine(editor.value);
+      editor.value = '';
+      layoutCaret();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (history.length === 0) return;
+      histIdx = Math.max(0, (histIdx === -1 ? history.length : histIdx) - 1);
+      editor.value = history[histIdx] || '';
+      requestAnimationFrame(layoutCaret);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (history.length === 0) return;
+      if (histIdx === -1) return;
+      histIdx = histIdx + 1;
+      if (histIdx >= history.length) { histIdx = -1; editor.value = ''; }
+      else editor.value = history[histIdx];
+      requestAnimationFrame(layoutCaret);
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      const v = editor.value.trim();
+      if (!v) return;
+      const matches = Object.keys(COMMANDS).filter(c => c.startsWith(v));
+      if (matches.length === 1) {
+        editor.value = matches[0];
+        layoutCaret();
+      } else if (matches.length > 1) {
+        printPrompt(escapeHTML(editor.value));
+        printHTML(`<div class="line dim">${matches.join('  ')}</div>`);
+      }
+    } else if (e.ctrlKey && e.key.toLowerCase() === 'l') {
+      e.preventDefault();
+      out.innerHTML = '';
+    } else if (e.ctrlKey && e.key.toLowerCase() === 'c') {
+      e.preventDefault();
+      printPrompt(escapeHTML(editor.value) + '<span class="err">^C</span>');
+      editor.value = '';
+      layoutCaret();
+    }
+  });
+
+  function runLine(raw) {
+    const line = raw.trim();
+    printPrompt(escapeHTML(raw));
+    if (!line) return;
+    history.push(line);
+    histIdx = -1;
+    const [name, ...args] = line.split(/\s+/);
+    const cmd = COMMANDS[name.toLowerCase()];
+    if (cmd) {
+      try { cmd.run(args); }
+      catch (err) { printHTML(`<div class="line err">error: ${escapeHTML(err.message || String(err))}</div>`); }
+    } else {
+      printHTML(`<div class="line"><span class="err">command not found:</span> ${escapeHTML(name)} <span class="muted">— try <span class="b" style="color:#fff">help</span></span></div>`);
+    }
+  }
+
+  // Click anywhere in the screen to focus input
+  screen.addEventListener('click', (e) => {
+    if (window.getSelection().toString()) return; // don't steal focus while selecting
+    focusInput();
+  });
+
+  // Clock in window chrome
+  function tickClock() {
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2,'0');
+    const mm = String(d.getMinutes()).padStart(2,'0');
+    clockEl.textContent = `— zsh — ${hh}:${mm}`;
+  }
+  tickClock();
+  setInterval(tickClock, 30 * 1000);
+
+  // ---------- boot sequence ----------
+  async function boot() {
+    // Line 1: simulated last login
+    const d = new Date();
+    const dateStr = d.toDateString() + ' ' + d.toTimeString().slice(0,8);
+    await typeLine(`<span class="muted">Last login: ${dateStr} on ttys001</span>`, { speed: 2, chunk: 6 });
+
+    // Run "whoami"
+    appendHTML(`<div class="line">${PS1} <span class="cmd">whoami</span></div>`);
+    await sleep(180);
+    printHTML(renderBanner());
+
+    // Show the input row
+    inputRow.hidden = false;
+    acceptingInput = true;
+    requestAnimationFrame(() => {
+      layoutCaret();
+      focusInput();
+    });
+  }
+
+  // small delay so fonts have a chance to load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+</body>
+</html>
