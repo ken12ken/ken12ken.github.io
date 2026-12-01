@@ -8,6 +8,9 @@ Static personal homepage, served with GitHub Pages. No build step.
 | `terminal.html` | `/terminal.html` | Interactive terminal-style version |
 | `404.html`      | any unknown path | Not-found page                     |
 | `.nojekyll`     | —                | Tells Pages to serve files as-is   |
+| `og-image.png`  | `/og-image.png`  | Link-preview image (1200×630)      |
+| `favicon.*`, `apple-touch-icon.png` | — | Site icons                |
+| `robots.txt`, `sitemap.xml` | —    | Crawler hints for search engines   |
 
 ## Run locally
 
@@ -35,3 +38,11 @@ Add a `CNAME` file containing the domain (e.g. `example.com`), point the domain'
 GitHub Pages (A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
 `185.199.111.153`, or a `CNAME` record to `<username>.github.io` for a subdomain), then enable
 **Enforce HTTPS** in Settings → Pages.
+
+## SEO notes
+
+- `index.html` carries the title/description, canonical URL, Open Graph/Twitter tags and
+  JSON-LD (`Person` with services, `ProfilePage`, `FAQPage`). The JSON-LD repeats the service
+  card and FAQ text, so update it when those change.
+- `terminal.html` and `404.html` are `noindex` so the homepage is the only indexed page.
+- Bump `<lastmod>` in `sitemap.xml` and `dateModified` in the JSON-LD after content changes.
