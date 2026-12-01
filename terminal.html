@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>oleh@hrynyk:~</title>
-<meta name="description" content="Oleh Hrynyk — interactive terminal homepage." />
-<meta property="og:title" content="Oleh Hrynyk — Data/IT Architect &amp; Consultant" />
-<meta property="og:description" content="Oleh Hrynyk — interactive terminal homepage." />
+<meta name="description" content="Oleh Hrynyk — Data, AI &amp; IT architect, interactive terminal homepage." />
+<meta property="og:title" content="Oleh Hrynyk — Data, AI &amp; IT Architect" />
+<meta property="og:description" content="Oleh Hrynyk — Data, AI &amp; IT architect, interactive terminal homepage." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#0b0d10" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b0d10%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2720%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23b6f36a%27%3E~%3C/text%3E%3C/svg%3E">
@@ -254,6 +254,8 @@
     .kv { grid-template-columns: 11ch 1fr; gap: 2px 12px; }
     .screen { padding: 14px 14px 18px; font-size: 13px; }
   }
+  .svc { display: grid; grid-template-columns: max-content 1fr; gap: 2px 18px; }
+  @media (max-width: 560px) { .svc { grid-template-columns: 1fr; } .svc .muted { margin-bottom: 6px; } }
 </style>
 </head>
 <body>
@@ -402,16 +404,52 @@
       desc: 'short identity card',
       run: () => printHTML(renderWhoami()),
     },
+    ai: {
+      desc: 'AI application development — RAG & agents',
+      run: () => printHTML(renderAI()),
+    },
+    sdlc: {
+      desc: 'AI SDLC & spec-driven development',
+      run: () => printHTML(renderSDLC()),
+    },
+    docai: {
+      desc: 'document processing & speech AI',
+      run: () => printHTML(renderDocAI()),
+    },
+    semantics: {
+      desc: 'ontologies & knowledge graphs',
+      run: () => printHTML(renderSemantics()),
+    },
+    architecture: {
+      desc: 'enterprise & cloud platform architecture',
+      run: () => printHTML(renderArchitecture()),
+    },
+    partners: {
+      desc: 'vendor partnerships & CoE building',
+      run: () => printHTML(renderPartners()),
+    },
+    workshop: {
+      desc: 'NEW — AI consultancy workshop',
+      run: () => printHTML(renderWorkshop()),
+    },
+    domains: {
+      desc: 'industries I work in',
+      run: () => printHTML(renderDomains()),
+    },
+    stack: {
+      desc: 'vendors, models & tools',
+      run: () => printHTML(renderStack()),
+    },
     training: {
-      desc: 'data architecture training program',
+      desc: 'data & AI architecture training',
       run: () => printHTML(renderTraining()),
     },
     hiring: {
-      desc: 'hiring data people — for TA teams',
+      desc: 'hiring data & AI people — for TA teams',
       run: () => printHTML(renderHiring()),
     },
     consulting: {
-      desc: 'data strategy & architecture consulting',
+      desc: 'data & AI strategy, governance',
       run: () => printHTML(renderConsulting()),
     },
     services: {
@@ -483,11 +521,11 @@
  | |_| | |  __/ | | || || | |  | |_| | | | | |_| |   &lt;
   \\___/|_|\\___|_| |_||_||_|_|   \\__, |_| |_|\\__, |_|\\_\\
                                 |___/       |___/      </pre>
-<div class="line dim">  Data / IT Architect · Technology Consultant · Trainer</div>
-<div class="line dim">  18+ years across commercial & open-source · based in EU</div>
-<div class="line" style="margin-top:10px;white-space:normal"><span class="pill mint">consulting</span> <span class="pill cyan">training</span> <span class="pill yellow">mentoring</span> <span class="pill magenta">speaking</span></div>
+<div class="line dim">  Data · AI · IT Architect · Technology Consultant · Trainer</div>
+<div class="line dim">  21+ years across commercial & open-source · based in EU</div>
+<div class="line" style="margin-top:10px;white-space:normal"><span class="pill mint">ai apps</span> <span class="pill cyan">ai sdlc</span> <span class="pill mint">consulting</span> <span class="pill cyan">training</span> <span class="pill yellow">mentoring</span> <span class="pill magenta">speaking</span></div>
 <div class="line hint" style="margin-top:14px">
-  type <kbd>help</kbd> to list commands · <kbd>ls</kbd> to see sections · <kbd>contact</kbd> to reach me
+  type <kbd>help</kbd> to list commands · <kbd>services</kbd> to see offers · <kbd>workshop</kbd> for what's new
 </div>`;
   }
 
@@ -509,10 +547,11 @@
     return `
 <div class="kv">
   <div class="k">name</div><div class="v b">Oleh Hrynyk</div>
-  <div class="k">role</div><div class="v">Data / IT Architect · Tech Consultant</div>
-  <div class="k">experience</div><div class="v">18+ years</div>
-  <div class="k">domains</div><div class="v">data architecture · strategy · platform · training</div>
-  <div class="k">stack</div><div class="v dim">commercial &amp; open-source · cloud-agnostic</div>
+  <div class="k">role</div><div class="v">Data · AI · IT Architect · Tech Consultant</div>
+  <div class="k">experience</div><div class="v">21+ years</div>
+  <div class="k">focus</div><div class="v">AI apps · AI SDLC · data strategy · architecture · training</div>
+  <div class="k">industries</div><div class="v">insurance · retail · travel · oil &amp; gas · energy · healthcare · e-gov · IoT · ITOM</div>
+  <div class="k">stack</div><div class="v dim">commercial &amp; open-source · multi-cloud · vendor-neutral</div>
   <div class="k">availability</div><div class="v"><span class="ok">●</span> open for new engagements</div>
 </div>`;
   }
@@ -520,14 +559,14 @@
   function renderAbout() {
     return `
 <div class="line"><span class="comment"># about</span></div>
-<div class="line">Welcome. I'm a seasoned <span class="b">Data/IT Architect</span> and <span class="b">Technology Consultant</span></div>
-<div class="line">with 18+ years across diverse domains and technologies — both commercial</div>
+<div class="line">Welcome. I'm a <span class="b">Data, AI &amp; IT Architect</span> and <span class="b">Technology Consultant</span></div>
+<div class="line">with 21+ years across diverse industries and technologies — both commercial</div>
 <div class="line">and open-source.</div>
 <div class="line">&nbsp;</div>
 <div class="line">My passion isn't just solving complex problems — it's <span class="b">empowering others</span></div>
 <div class="line">by sharing what I've learned. Whether you need solutions for a business</div>
-<div class="line">challenge or want to elevate your team's skills, I tailor consulting and</div>
-<div class="line">training to your context.</div>
+<div class="line">challenge, an AI application taken to production, or want to elevate your</div>
+<div class="line">team's skills, I tailor consulting and training to your context.</div>
 <div class="line">&nbsp;</div>
 <div class="line dim">→ run <span class="b" style="color:#fff">services</span> to see what I offer, or <span class="b" style="color:#fff">contact</span> to start a conversation.</div>`;
   }
@@ -536,16 +575,25 @@
     return `
 <div class="line"><span class="comment"># services</span></div>
 <hr class="rule" />
-<div class="line"><span class="b">[1] training</span> &nbsp;<span class="muted">— Data Architecture training for engineers &amp; beginner architects</span></div>
-<div class="line"><span class="b">[2] hiring</span>   &nbsp;<span class="muted">— Hiring data people, for Talent Acquisition teams</span></div>
-<div class="line"><span class="b">[3] consulting</span> <span class="muted">— Data Strategy, architecture &amp; technology consulting</span></div>
+<div class="svc">
+  <span class="b">ai</span><span class="muted">AI application development — RAG, agents &amp; agentic apps</span>
+  <span class="b">sdlc</span><span class="muted">AI SDLC &amp; spec-driven development</span>
+  <span class="b">docai</span><span class="muted">Intelligent document processing &amp; speech AI</span>
+  <span class="b">semantics</span><span class="muted">Semantic modelling, ontologies &amp; knowledge graphs</span>
+  <span class="b">consulting</span><span class="muted">Data &amp; AI strategy, governance &amp; transformation</span>
+  <span class="b">architecture</span><span class="muted">Enterprise, solution &amp; cloud platform architecture</span>
+  <span class="b">partners</span><span class="muted">Vendor partnerships &amp; Data/AI practice building</span>
+  <span class="b">training</span><span class="muted">Data &amp; AI architecture training</span>
+  <span class="b">hiring</span><span class="muted">Hiring data &amp; AI people, for TA teams</span>
+  <span class="b">workshop</span><span class="muted"><span class="ok">new</span> — AI consultancy workshop</span>
+</div>
 <hr class="rule" />
-<div class="line dim">run any name above for details · e.g. <span class="b" style="color:#fff">training</span></div>`;
+<div class="line dim">run any name above for details · e.g. <span class="b" style="color:#fff">workshop</span></div>`;
   }
 
   function renderTraining() {
     return `
-<div class="line"><span class="comment"># Data Architecture training — for engineers &amp; beginner architects</span></div>
+<div class="line"><span class="comment"># Data &amp; AI architecture training — for engineers &amp; beginner architects</span></div>
 <div class="line">&nbsp;</div>
 <div class="line">Ready to move from <span class="dim">engineering</span> → <span class="b">architecture &amp; consulting</span>?</div>
 <div class="line">I've made that jump and I know the gaps. The hardest part is getting</div>
@@ -556,43 +604,155 @@
 <div class="line">  <span class="ok">▸</span> the essential theory that actually shows up at work</div>
 <div class="line">  <span class="ok">▸</span> practical exercises aligned with what the market wants now</div>
 <div class="line">  <span class="ok">▸</span> mentorship through the leap into architect / consultant</div>
+<div class="line">  <span class="ok">▸</span> custom learning programs for your organisation</div>
 <div class="line">&nbsp;</div>
 <div class="line">→ <a href="https://docs.google.com/document/d/1_XQkuXIFDF7sS8foHrxCapotBgWtbOmK/edit?usp=sharing&amp;ouid=117466674260343764299&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">get the agenda (PDF)</a> &nbsp;<span class="muted">or run <span class="b" style="color:#fff">agenda</span></span></div>`;
   }
 
   function renderHiring() {
     return `
-<div class="line"><span class="comment"># Hiring data people — for Talent Acquisition teams</span></div>
+<div class="line"><span class="comment"># Hiring data &amp; AI people — for Talent Acquisition teams</span></div>
 <div class="line">&nbsp;</div>
 <div class="line">In Talent Acquisition the challenge isn't attracting candidates — it's</div>
 <div class="line">identifying the ones that actually align with your culture and goals.</div>
 <div class="line">&nbsp;</div>
 <div class="line">This advanced program is for <span class="b">TA professionals</span> who want to sharpen</div>
-<div class="line">how they read and evaluate <span class="b">data-role</span> candidate profiles.</div>
+<div class="line">how they read and evaluate <span class="b">data &amp; AI</span> candidate profiles.</div>
 <div class="line">&nbsp;</div>
 <div class="line"><span class="b">You'll leave with</span></div>
 <div class="line">  <span class="ok">▸</span> a sharper signal on the traits that matter</div>
 <div class="line">  <span class="ok">▸</span> a vocabulary for the data discipline you can hold your own in</div>
 <div class="line">  <span class="ok">▸</span> a process that catches misalignment <span class="b">early</span>, not late</div>
+<div class="line">  <span class="ok">▸</span> technical interviews run on your behalf</div>
 <div class="line">&nbsp;</div>
 <div class="line">→ run <span class="b" style="color:#fff">contact</span> to discuss a cohort for your team.</div>`;
   }
 
   function renderConsulting() {
     return `
-<div class="line"><span class="comment"># Data strategy, architecture &amp; technology consulting</span></div>
+<div class="line"><span class="comment"># Data &amp; AI strategy, governance &amp; digital transformation</span></div>
 <div class="line">&nbsp;</div>
 <div class="line">Hi — as a seasoned data architect, I love turning IT and data challenges</div>
 <div class="line">into success stories. The approach is simple: <span class="b">understand your context</span>,</div>
 <div class="line">then build the solution <span class="b">together</span>.</div>
 <div class="line">&nbsp;</div>
 <div class="line"><span class="b">Engagements I take</span></div>
-<div class="line">  <span class="ok">▸</span> bespoke data strategy</div>
-<div class="line">  <span class="ok">▸</span> IT &amp; data architecture review and refinement</div>
-<div class="line">  <span class="ok">▸</span> technology selection &amp; platform design</div>
+<div class="line">  <span class="ok">▸</span> bespoke data &amp; AI strategy</div>
+<div class="line">  <span class="ok">▸</span> data governance &amp; information compliance</div>
+<div class="line">  <span class="ok">▸</span> information architecture</div>
+<div class="line">  <span class="ok">▸</span> digital transformation, unification &amp; strategy</div>
 <div class="line">  <span class="ok">▸</span> mentoring for in-house architects &amp; data leads</div>
 <div class="line">&nbsp;</div>
 <div class="line dim">→ <span class="b" style="color:#fff">contact</span> me to scope something for your business.</div>`;
+  }
+
+  function section(title, intro, items, foot) {
+    return `
+<div class="line"><span class="comment"># ${title}</span></div>
+<div class="line">&nbsp;</div>
+${intro.map(l => `<div class="line">${l}</div>`).join('')}
+<div class="line">&nbsp;</div>
+${items.map(i => `<div class="line">  <span class="ok">▸</span> ${i}</div>`).join('')}
+${foot ? `<div class="line">&nbsp;</div><div class="line dim">${foot}</div>` : ''}`;
+  }
+  const CTA = '→ run <span class="b" style="color:#fff">contact</span> to scope something together.';
+
+  function renderAI() {
+    return section('AI application development — RAG, agents &amp; agentic apps',
+      ['From idea to production: LLM-powered applications on the right model', 'for the job, grounded in your data and wired into your processes.'],
+      ['RAG design &amp; optimisation',
+       'AI agents &amp; agentic workflows <span class="dim">(LangChain, AutoGen, Flowise, n8n, RAGFlow)</span>',
+       'prompt engineering, tuning &amp; fine-tuning',
+       'federated learning on AWS',
+       'models: <span class="dim">Claude · GPT · Gemini · Nano Banana · Grok</span>'], CTA);
+  }
+  function renderSDLC() {
+    return section('AI SDLC &amp; spec-driven development',
+      ['Specs first, agents second, quality gates throughout.', '<span class="b">Vibe engineering</span>, not vibe coding.'],
+      ['AI-native SDLC design &amp; rollout',
+       'spec-driven development <span class="dim">(Kiro, Spec Kit, OpenSpec)</span>',
+       'vibe engineering coaching for developers &amp; leads',
+       'AI testing &amp; evaluation <span class="dim">(DeepEval, LangSmith, Langfuse)</span>',
+       'AIOps for AI in production'], CTA);
+  }
+  function renderDocAI() {
+    return section('Intelligent document processing &amp; speech AI',
+      ['Turn documents and conversations into structured, usable data.'],
+      ['IDP with <span class="dim">AWS Textract &amp; Azure Document Intelligence</span>',
+       'structured &amp; unstructured document pipelines',
+       'speech-to-text &amp; text-to-speech <span class="dim">(Whisper)</span>',
+       'real-time voice apps <span class="dim">(OpenAI Realtime API)</span>',
+       'data labelling for ML'], CTA);
+  }
+  function renderSemantics() {
+    return section('Semantic modelling, ontologies &amp; knowledge graphs',
+      ['Give data — and the AI that uses it — shared meaning.'],
+      ['semantic modelling &amp; ontology design', 'semantic / knowledge graphs',
+       'NLP, ML &amp; advanced analytics', 'golden records, MDM &amp; data quality'], CTA);
+  }
+  function renderArchitecture() {
+    return section('Enterprise, solution &amp; cloud platform architecture',
+      ['Architecture that survives contact with reality — cloud, hybrid, on-prem.'],
+      ['cloud &amp; data platform engineering <span class="dim">(AWS, GCP, Azure, Alibaba Cloud)</span>',
+       'hybrid cloud &amp; on-prem data platforms',
+       'enterprise, data solution, software &amp; infrastructure architecture',
+       'architecture methodology',
+       'project reviews &amp; reverse engineering',
+       'project-based or part-time consulting'], CTA);
+  }
+  function renderPartners() {
+    return section('Vendor partnerships &amp; Data/AI practice building',
+      ['Build the practice, the offerings and the vendor relationships that win work.'],
+      ['AI vendor partnership consultancy', 'cloud &amp; solution vendor partnerships',
+       'data analytics / AI practice &amp; CoE setup', 'service offering design',
+       'business development &amp; pre-sales', 'people development &amp; management'],
+      '→ run <span class="b" style="color:#fff">stack</span> to see the ecosystem.');
+  }
+  function renderWorkshop() {
+    return `
+<div class="line"><span class="comment"># AI consultancy workshop</span> <span class="pill mint">new</span></div>
+<div class="line">&nbsp;</div>
+<div class="line">Cut through the AI noise, find the use cases that pay off,</div>
+<div class="line">and leave with a plan you can execute.</div>
+<div class="line">&nbsp;</div>
+<div class="line"><span class="b">Agenda</span></div>
+<div class="line">  <span class="ok">01</span> landscape &amp; reality check <span class="dim">— Claude, GPT, Gemini, Grok</span></div>
+<div class="line">  <span class="ok">02</span> use-case discovery <span class="dim">— agents, RAG, document &amp; speech AI</span></div>
+<div class="line">  <span class="ok">03</span> readiness &amp; risk <span class="dim">— data, security, compliance, build vs buy</span></div>
+<div class="line">  <span class="ok">04</span> AI in your SDLC <span class="dim">— spec-driven delivery, live</span></div>
+<div class="line">  <span class="ok">05</span> roadmap <span class="dim">— PoC shortlist, metrics, next 90 days</span></div>
+<div class="line">&nbsp;</div>
+<div class="kv">
+  <div class="k">½ day</div><div class="v">executive briefing</div>
+  <div class="k">1 day</div><div class="v">discovery workshop</div>
+  <div class="k">2 days</div><div class="v">deep dive + PoC sketch on your data</div>
+</div>
+<div class="line">&nbsp;</div>
+<div class="line dim">${CTA}</div>`;
+  }
+  function renderDomains() {
+    return `
+<div class="line"><span class="comment"># industries</span></div>
+<div class="kv" style="margin-top:6px">
+  <div class="k">insurance</div><div class="v">claims · underwriting · partner data · document processing · governance &amp; MDM · labelling &amp; ML</div>
+  <div class="k">retail</div><div class="v">customer 360 · CDP · analytics · supply chain · fraud · golden records · data quality</div>
+  <div class="k">travel</div><div class="v">recommenders</div>
+  <div class="k">oil &amp; gas</div><div class="v">OSDU</div>
+  <div class="k">itom</div><div class="v">network management &amp; analysis</div>
+  <div class="k">also</div><div class="v">healthcare · energy · e-gov · IoT</div>
+</div>`;
+  }
+  function renderStack() {
+    return `
+<div class="line"><span class="comment"># ecosystem.yaml — vendor-neutral</span></div>
+<div class="kv" style="margin-top:6px">
+  <div class="k">ai_models</div><div class="v">Claude · GPT · Gemini · Nano Banana · Grok</div>
+  <div class="k">cloud</div><div class="v">AWS · Azure · GCP · Alibaba Cloud · hybrid · on-prem</div>
+  <div class="k">agentic</div><div class="v">LangChain · AutoGen · Flowise · n8n · RAGFlow</div>
+  <div class="k">spec_driven</div><div class="v">Kiro · Spec Kit · OpenSpec</div>
+  <div class="k">ai_quality</div><div class="v">DeepEval · LangSmith · Langfuse</div>
+  <div class="k">doc_voice</div><div class="v">Textract · Azure Document Intelligence · Whisper · OpenAI Realtime</div>
+</div>`;
   }
 
   function renderContact() {
@@ -616,14 +776,23 @@
 <div class="grid-2">
   <div class="line"><span style="color:var(--cyan)">about/</span></div>
   <div class="line"><span style="color:var(--cyan)">services/</span></div>
+  <div class="line">  <span style="color:var(--magenta)">ai.md</span></div>
+  <div class="line">  <span style="color:var(--magenta)">sdlc.md</span></div>
+  <div class="line">  <span style="color:var(--magenta)">docai.md</span></div>
+  <div class="line">  <span style="color:var(--magenta)">semantics.md</span></div>
+  <div class="line">  <span style="color:var(--magenta)">consulting.md</span></div>
+  <div class="line">  <span style="color:var(--magenta)">architecture.md</span></div>
+  <div class="line">  <span style="color:var(--magenta)">partners.md</span></div>
   <div class="line">  <span style="color:var(--magenta)">training.md</span></div>
   <div class="line">  <span style="color:var(--magenta)">hiring.md</span></div>
-  <div class="line">  <span style="color:var(--magenta)">consulting.md</span></div>
+  <div class="line">  <span style="color:var(--magenta)">workshop.md</span></div>
+  <div class="line"><span style="color:var(--cyan)">domains/</span></div>
+  <div class="line"><span style="color:var(--cyan)">stack/</span></div>
   <div class="line"><span style="color:var(--cyan)">contact/</span></div>
   <div class="line"><span style="color:var(--yellow)">cv.pdf</span></div>
   <div class="line"><span style="color:var(--yellow)">training-agenda.pdf</span></div>
 </div>
-<div class="line dim" style="margin-top:8px">8 items · run any name (without extension) to read it</div>`;
+<div class="line dim" style="margin-top:8px">19 items · run any name (without extension) to read it</div>`;
   }
 
   // ---------- input handling ----------

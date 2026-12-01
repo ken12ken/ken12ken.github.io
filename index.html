@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Oleh Hrynyk — Data/IT Architect & Consultant</title>
-<meta name="description" content="Oleh Hrynyk — Data/IT architect and consultant. Services, training, and contact." />
-<meta property="og:title" content="Oleh Hrynyk — Data/IT Architect &amp; Consultant" />
-<meta property="og:description" content="Oleh Hrynyk — Data/IT architect and consultant. Services, training, and contact." />
+<title>Oleh Hrynyk — Data, AI &amp; IT Architect</title>
+<meta name="description" content="Oleh Hrynyk — Data, AI &amp; IT architect and consultant with 21+ years of experience. AI applications, AI SDLC &amp; spec-driven development, data strategy, architecture, training and an AI consultancy workshop." />
+<meta property="og:title" content="Oleh Hrynyk — Data, AI &amp; IT Architect" />
+<meta property="og:description" content="Oleh Hrynyk — Data, AI &amp; IT architect and consultant with 21+ years of experience. AI applications, AI SDLC &amp; spec-driven development, data strategy, architecture, training and an AI consultancy workshop." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#0b0d10" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b0d10%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2720%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23b6f36a%27%3E~%3C/text%3E%3C/svg%3E">
@@ -497,8 +497,72 @@
   footer .status { display: inline-flex; align-items: center; gap: 8px; }
   footer .status .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(182,243,106,0.15); }
 
+  /* ---------- New-service highlights ---------- */
+  a.chip.new { border-color: rgba(182,243,106,0.4); color: var(--accent); }
+  a.chip.new .k { color: var(--accent); opacity: .7; }
+  a.chip.new:hover { background: rgba(182,243,106,0.08); }
+  .new-pill {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .06em;
+    color: #0b0d10; background: var(--accent);
+    padding: 1px 7px; border-radius: 999px; font-weight: 600;
+  }
+
+  /* Tool chips inside service cards */
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tools span {
+    font-family: var(--mono); font-size: 11px; color: var(--fg-3);
+    padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px;
+    background: var(--bg-elev);
+  }
+
+  /* ---------- Workshop ---------- */
+  .ws-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+  .ws-side { display: flex; flex-direction: column; gap: 16px; }
+  .agenda { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .agenda li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--border); }
+  .agenda li:first-child { padding-top: 0; }
+  .agenda li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .agenda .t { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 600; padding-top: 3px; flex: none; }
+  .agenda h3 { font-size: 16px; color: #fff; margin-bottom: 4px; }
+  .agenda p { font-size: 14px; margin: 0; }
+  .formats { display: flex; flex-direction: column; gap: 12px; font-family: var(--mono); font-size: 13px; }
+  .formats > div { display: flex; flex-direction: column; gap: 2px; }
+  .formats .k { color: var(--cyan); }
+  .formats .k::after { content: ":"; color: var(--fg-4); }
+  .formats .d { color: var(--fg-2); padding-left: 16px; }
+  .bullets.plain { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-family: var(--mono); font-size: 13px; color: var(--fg-2); }
+  .bullets.plain li { display: flex; gap: 10px; }
+  .bullets.plain li::before { content: "✓"; color: var(--accent); flex: none; }
+  .ws-side .btn { justify-content: space-between; }
+  .ws-note { font-family: var(--mono); font-size: 12px; color: var(--fg-4); margin: -6px 0 0; text-align: center; }
+
+  /* ---------- Domains ---------- */
+  .domains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .dom { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .dom h3 { color: #fff; font-size: 17px; margin-bottom: 10px; }
+  .dom .bullets {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 6px;
+    font-family: var(--mono); font-size: 13px; color: var(--fg-2);
+  }
+  .dom .bullets li { display: flex; gap: 10px; }
+  .dom .bullets li::before { content: "▸"; color: var(--accent); flex: none; }
+  .dom-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+  .dom-more .k { font-family: var(--mono); font-size: 12px; color: var(--fg-4); margin-right: 4px; }
+
+  /* ---------- Ecosystem yaml ---------- */
+  .yaml { font-family: var(--mono); font-size: 13px; line-height: 1.75; columns: 2; column-gap: 48px; }
+  .yaml .grp { white-space: pre-wrap; break-inside: avoid; margin-bottom: 14px; }
+  .yaml .c { color: var(--fg-4); }
+  .yaml .k { color: var(--cyan); }
+  .yaml .s { color: var(--accent-2); }
+  .yaml .d { color: var(--fg-3); }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 880px) {
+    .ws-grid { grid-template-columns: 1fr; }
+    .domains { grid-template-columns: 1fr 1fr; }
+    .yaml { columns: 1; }
     .cards { grid-template-columns: 1fr; }
     .const-strip { grid-template-columns: repeat(2, 1fr); }
     .const:nth-child(2) { border-right: 0; }
@@ -515,6 +579,7 @@
     .file-body { padding: 18px; }
     details.q .answer { padding-left: 22px; }
     footer .foot-grid { grid-template-columns: 1fr; }
+    .domains { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -528,7 +593,8 @@
     </a>
     <div class="nav-links">
       <a href="#services"><span class="dollar">$</span>cd/services</a>
-      <a href="#training"><span class="dollar">$</span>cd/training</a>
+      <a href="#workshop"><span class="dollar">$</span>cd/workshop</a>
+      <a href="#domains"><span class="dollar">$</span>cd/domains</a>
       <a href="#about"><span class="dollar">$</span>cd/about</a>
       <a href="#faq"><span class="dollar">$</span>man/docs</a>
       <a href="#contact" class="cta">$ contact --me</a>
@@ -542,23 +608,27 @@
 <section class="hero wrap">
   <div class="hero-meta">
     <span class="chip ok">available for engagements</span>
-    <span class="chip"><span class="k">role:</span>&nbsp;Data/IT Architect</span>
+    <span class="chip"><span class="k">role:</span>&nbsp;Data · AI · IT Architect</span>
     <span class="chip"><span class="k">based:</span>&nbsp;EU · remote</span>
+    <a class="chip new" href="#workshop"><span class="k">new:</span>&nbsp;AI consultancy workshop →</a>
   </div>
 
   <h1>
-    <span class="gt">&gt;</span> Turn data &amp; IT chaos<br/>
+    <span class="gt">&gt;</span> Turn data, AI &amp; IT chaos<br/>
     into <span class="accent">success stories.</span>
   </h1>
 
   <p class="lead">
-    Hi — I'm <strong style="color:#fff">Oleh Hrynyk</strong>. I'm a seasoned Data/IT Architect and Technology Consultant with 18+ years across diverse domains, commercial and open-source. I help teams ship clearer architecture, sharper strategy, and step-up training that actually maps to what the market wants.
+    Hi — I'm <strong style="color:#fff">Oleh Hrynyk</strong>. I'm a Data, AI &amp; IT Architect and Technology Consultant with 21+ years across diverse industries, commercial and open-source. I help teams build AI applications that work in production, adopt AI-native, spec-driven engineering, design data platforms and strategies that hold up, and grow the people who run them.
   </p>
 
   <div class="cta-row">
     <a class="btn primary" href="#contact">
       <span>$ start --conversation</span>
       <span class="arr">→</span>
+    </a>
+    <a class="btn" href="#workshop">
+      <span>$ book --ai-workshop</span>
     </a>
     <a class="btn" href="#services">
       <span>$ ls ./services</span>
@@ -573,19 +643,19 @@
   <div class="const-strip" aria-label="Quick stats">
     <div class="const">
       <div class="k">const years</div>
-      <div class="v">18<span class="unit">+</span></div>
+      <div class="v">21<span class="unit">+</span></div>
     </div>
     <div class="const">
-      <div class="k">const domains</div>
-      <div class="v">12<span class="unit">+</span></div>
+      <div class="k">const industries</div>
+      <div class="v">9<span class="unit">+</span></div>
     </div>
     <div class="const">
       <div class="k">const services</div>
-      <div class="v">3</div>
+      <div class="v">10</div>
     </div>
     <div class="const">
       <div class="k">availability</div>
-      <div class="v" style="font-size:18px">Q3 ’26 open</div>
+      <div class="v" style="font-size:18px">Q1 ’27 open</div>
     </div>
   </div>
 </section>
@@ -600,23 +670,24 @@
       <div class="file-head">
         <span class="lights"><span class="light r"></span><span class="light y"></span><span class="light g"></span></span>
         <span class="name">about<span class="ext">.md</span></span>
-        <span class="badge">// last updated · May 2026</span>
+        <span class="badge">// last updated · Dec 2026</span>
       </div>
       <div class="file-body">
         <div class="doc">
           <span class="star">/**</span><br/>
           <span class="star">&nbsp;*</span> My passion isn't just solving complex problems — it's <strong style="color:#fff">empowering others</strong>
-          by sharing what I've learned along the way. After 18+ years architecting data and IT
+          by sharing what I've learned along the way. After 21+ years architecting data, IT and AI
           systems across commercial and open-source stacks, I've found the highest leverage isn't
-          in any single platform; it's in <strong style="color:#fff">how teams think, communicate, and decide</strong>.<br/>
+          in any single platform or model; it's in <strong style="color:#fff">how teams think, communicate, and decide</strong>.<br/>
           <span class="star">&nbsp;*</span><br/>
-          <span class="star">&nbsp;*</span> Whether you need someone to untangle an architecture, set a data strategy that survives
-          contact with reality, or lift your engineers into architects — I take the work
-          personally and tailor every engagement to your context.<br/>
+          <span class="star">&nbsp;*</span> Whether you need an AI application taken from prototype to production, an engineering
+          team moved to a disciplined AI-native SDLC, a data strategy that survives contact with reality,
+          or engineers lifted into architects — I take the work personally and tailor every engagement
+          to your context.<br/>
           <span class="star">&nbsp;*</span><br/>
-          <span class="star">&nbsp;*</span> <span class="at">@role</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Data/IT Architect · Technology Consultant<br/>
-          <span class="star">&nbsp;*</span> <span class="at">@focus</span>&nbsp;&nbsp;&nbsp;&nbsp; data strategy · architecture · platform · training<br/>
-          <span class="star">&nbsp;*</span> <span class="at">@stack</span>&nbsp;&nbsp;&nbsp;&nbsp; commercial &amp; open-source · cloud-agnostic<br/>
+          <span class="star">&nbsp;*</span> <span class="at">@role</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Data · AI · IT Architect · Technology Consultant · Trainer<br/>
+          <span class="star">&nbsp;*</span> <span class="at">@focus</span>&nbsp;&nbsp;&nbsp;&nbsp; AI applications · AI SDLC · data strategy · architecture · platforms<br/>
+          <span class="star">&nbsp;*</span> <span class="at">@stack</span>&nbsp;&nbsp;&nbsp;&nbsp; commercial &amp; open-source · multi-cloud · vendor-neutral<br/>
           <span class="star">&nbsp;*</span> <span class="at">@languages</span> EN · UA · PL<br/>
           <span class="star">&nbsp;*/</span>
         </div>
@@ -631,24 +702,173 @@
     <div class="label">services.json</div>
     <h2><span class="gt">&gt;</span>What I offer</h2>
     <p class="lead" style="margin-top:10px">
-      Three focused engagements. Each one is shaped to your team — no boilerplate decks, no generic frameworks.
+      From AI applications to data strategy to the people who deliver them. Each engagement is shaped to your team — no boilerplate decks, no generic frameworks.
     </p>
 
     <div class="cards" style="margin-top:28px">
 
-      <!-- Card 1: Training -->
-      <article id="training" class="card">
+      <!-- 01: AI applications -->
+      <article id="ai" class="card">
         <div class="card-head">
           <span class="num">// 01</span>
+          <span class="tag">ai · build</span>
+        </div>
+        <h3>AI application development — RAG, agents &amp; agentic apps</h3>
+        <p>From idea to production: LLM-powered applications on the right model for the job, grounded in your data and wired into your processes.</p>
+        <ul class="bullets">
+          <li>RAG design &amp; optimisation</li>
+          <li>AI agents &amp; agentic workflows</li>
+          <li>prompt engineering, tuning &amp; fine-tuning</li>
+          <li>federated learning on AWS</li>
+        </ul>
+        <div class="tools"><span>Claude</span><span>GPT</span><span>Gemini</span><span>Nano Banana</span><span>Grok</span><span>LangChain</span><span>AutoGen</span><span>Flowise</span><span>n8n</span><span>RAGFlow</span></div>
+        <div class="foot">
+          <a class="more" href="#contact">scope a build <span class="arr">→</span></a>
+          <span class="stat">PoC → production</span>
+        </div>
+      </article>
+
+      <!-- 02: AI SDLC -->
+      <article id="ai-sdlc" class="card">
+        <div class="card-head">
+          <span class="num">// 02</span>
+          <span class="tag">ai-sdlc</span>
+        </div>
+        <h3>AI SDLC &amp; spec-driven development</h3>
+        <p>Make AI a disciplined part of how software gets built: specs first, agents second, quality gates throughout. Vibe engineering, not vibe coding.</p>
+        <ul class="bullets">
+          <li>AI-native SDLC design &amp; rollout</li>
+          <li>spec-driven development adoption</li>
+          <li>vibe engineering coaching for devs &amp; leads</li>
+          <li>AI testing &amp; evaluation</li>
+          <li>AIOps for AI in production</li>
+        </ul>
+        <div class="tools"><span>Kiro</span><span>Spec Kit</span><span>OpenSpec</span><span>DeepEval</span><span>LangSmith</span><span>Langfuse</span></div>
+        <div class="foot">
+          <a class="more" href="#contact">modernise delivery <span class="arr">→</span></a>
+          <span class="stat">team enablement</span>
+        </div>
+      </article>
+
+      <!-- 03: Document & speech AI -->
+      <article id="doc-ai" class="card">
+        <div class="card-head">
+          <span class="num">// 03</span>
+          <span class="tag">doc · voice ai</span>
+        </div>
+        <h3>Intelligent document processing &amp; speech AI</h3>
+        <p>Turn documents and conversations into structured, usable data — claims, contracts, forms and calls.</p>
+        <ul class="bullets">
+          <li>IDP pipelines for structured &amp; unstructured docs</li>
+          <li>speech-to-text &amp; text-to-speech</li>
+          <li>real-time voice applications</li>
+          <li>data labelling for ML</li>
+        </ul>
+        <div class="tools"><span>AWS Textract</span><span>Azure Document Intelligence</span><span>Whisper</span><span>OpenAI Realtime API</span></div>
+        <div class="foot">
+          <a class="more" href="#contact">automate a process <span class="arr">→</span></a>
+          <span class="stat">project</span>
+        </div>
+      </article>
+
+      <!-- 04: Semantics -->
+      <article id="semantics" class="card">
+        <div class="card-head">
+          <span class="num">// 04</span>
+          <span class="tag">semantics</span>
+        </div>
+        <h3>Semantic modelling, ontologies &amp; knowledge graphs</h3>
+        <p>Give data — and the AI that uses it — shared meaning. Semantic layers that make data findable, governable and AI-ready.</p>
+        <ul class="bullets">
+          <li>semantic modelling &amp; ontology design</li>
+          <li>semantic / knowledge graphs</li>
+          <li>NLP, ML &amp; advanced analytics</li>
+          <li>golden records, MDM &amp; data quality</li>
+        </ul>
+        <div class="foot">
+          <a class="more" href="#contact">model your domain <span class="arr">→</span></a>
+          <span class="stat">AI-ready data</span>
+        </div>
+      </article>
+
+      <!-- 05: Strategy & governance -->
+      <article id="consulting" class="card">
+        <div class="card-head">
+          <span class="num">// 05</span>
+          <span class="tag">strategy</span>
+        </div>
+        <h3>Data &amp; AI strategy, governance &amp; digital transformation</h3>
+        <p>I love turning IT and data challenges into success stories. Understand your context first, then build the solution together — bespoke, not boilerplate.</p>
+        <ul class="bullets">
+          <li>data &amp; AI strategy</li>
+          <li>data governance &amp; information compliance</li>
+          <li>information architecture</li>
+          <li>digital transformation &amp; unification</li>
+          <li>mentoring for in-house architects &amp; data leads</li>
+        </ul>
+        <div class="foot">
+          <a class="more" href="#contact">scope a project <span class="arr">→</span></a>
+          <span class="stat">retainer / project</span>
+        </div>
+      </article>
+
+      <!-- 06: Architecture & platforms -->
+      <article id="architecture" class="card">
+        <div class="card-head">
+          <span class="num">// 06</span>
+          <span class="tag">architecture</span>
+        </div>
+        <h3>Enterprise, solution &amp; cloud platform architecture</h3>
+        <p>Architecture that survives contact with reality — across public cloud, hybrid and on-prem.</p>
+        <ul class="bullets">
+          <li>cloud &amp; data platform engineering and design</li>
+          <li>hybrid cloud &amp; on-prem data platforms</li>
+          <li>enterprise, data, software &amp; infrastructure architecture</li>
+          <li>architecture methodology</li>
+          <li>project reviews &amp; reverse engineering</li>
+        </ul>
+        <div class="tools"><span>AWS</span><span>GCP</span><span>Azure</span><span>Alibaba Cloud</span></div>
+        <div class="foot">
+          <a class="more" href="#contact">get a review <span class="arr">→</span></a>
+          <span class="stat">project / part-time</span>
+        </div>
+      </article>
+
+      <!-- 07: Partnerships & CoE -->
+      <article id="partnerships" class="card">
+        <div class="card-head">
+          <span class="num">// 07</span>
+          <span class="tag">partnerships · CoE</span>
+        </div>
+        <h3>Vendor partnerships &amp; Data/AI practice building</h3>
+        <p>For consultancies, service providers and enterprises: build the practice, the offerings and the vendor relationships that win work.</p>
+        <ul class="bullets">
+          <li>AI &amp; cloud vendor partnership consultancy</li>
+          <li>data analytics / AI practice &amp; CoE setup</li>
+          <li>service offering design</li>
+          <li>business development &amp; pre-sales</li>
+          <li>people development &amp; management</li>
+        </ul>
+        <div class="foot">
+          <a class="more" href="#ecosystem">see the ecosystem <span class="arr">→</span></a>
+          <span class="stat">advisory</span>
+        </div>
+      </article>
+
+      <!-- 08: Training -->
+      <article id="training" class="card">
+        <div class="card-head">
+          <span class="num">// 08</span>
           <span class="tag">training</span>
         </div>
-        <h3>Data Architecture training for engineers &amp; beginner architects</h3>
+        <h3>Data &amp; AI architecture training for engineers &amp; beginner architects</h3>
         <p>Move from engineering into the strategic realm of architecture and consulting. The hardest part is real-world experience — that's exactly what this program is for.</p>
         <ul class="bullets">
           <li>business-first thinking &amp; communication</li>
           <li>theory that actually shows up at work</li>
           <li>practical exercises matched to current market demand</li>
-          <li>mentorship through the leap to architect / consultant</li>
+          <li>custom learning programs for your organisation</li>
+          <li>mentoring, talks &amp; keynotes</li>
         </ul>
         <div class="foot">
           <a class="more" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1_XQkuXIFDF7sS8foHrxCapotBgWtbOmK/edit?usp=sharing&amp;ouid=117466674260343764299&amp;rtpof=true&amp;sd=true">
@@ -658,19 +878,19 @@
         </div>
       </article>
 
-      <!-- Card 2: Hiring -->
+      <!-- 09: Hiring -->
       <article id="hiring" class="card">
         <div class="card-head">
-          <span class="num">// 02</span>
+          <span class="num">// 09</span>
           <span class="tag">hiring</span>
         </div>
-        <h3>Hiring data people — for Talent Acquisition teams</h3>
-        <p>The challenge in TA isn't attracting candidates — it's identifying the ones that actually align with your culture and goals. This program sharpens how TA pros read data-role profiles.</p>
+        <h3>Hiring data &amp; AI people — for Talent Acquisition teams</h3>
+        <p>The challenge in TA isn't attracting candidates — it's identifying the ones that actually align with your culture and goals. This program sharpens how TA pros read data and AI role profiles.</p>
         <ul class="bullets">
           <li>a sharper signal on the traits that matter</li>
-          <li>fluency in the data discipline you can hold your own in</li>
-          <li>a process that catches misalignment <em>early</em></li>
-          <li>practical tooling and rubrics for interviews</li>
+          <li>fluency in the data &amp; AI disciplines</li>
+          <li><span>a process that catches misalignment <em>early</em></span></li>
+          <li>rubrics, tooling &amp; technical interviews</li>
         </ul>
         <div class="foot">
           <a class="more" href="#contact">discuss a cohort <span class="arr">→</span></a>
@@ -678,26 +898,202 @@
         </div>
       </article>
 
-      <!-- Card 3: Consulting -->
-      <article id="consulting" class="card">
-        <div class="card-head">
-          <span class="num">// 03</span>
-          <span class="tag">consulting</span>
-        </div>
-        <h3>Data Strategy, architecture &amp; technology consulting</h3>
-        <p>I love turning IT and data challenges into success stories. Approach: understand your context, then build the solution together — bespoke, not boilerplate.</p>
-        <ul class="bullets">
-          <li>bespoke data strategy</li>
-          <li>IT &amp; data architecture review and refinement</li>
-          <li>technology selection &amp; platform design</li>
-          <li>mentoring for in-house architects &amp; data leads</li>
-        </ul>
-        <div class="foot">
-          <a class="more" href="#contact">scope a project <span class="arr">→</span></a>
-          <span class="stat">retainer / project</span>
-        </div>
-      </article>
+    </div>
+  </div>
+</section>
 
+<!-- ============== WORKSHOP ============== -->
+<section id="workshop" class="section">
+  <div class="wrap">
+    <div class="label">workshop.md <span class="new-pill">new</span></div>
+    <h2><span class="gt">&gt;</span>AI consultancy workshop</h2>
+    <p class="lead" style="margin-top:10px">
+      A focused, hands-on session for leadership and delivery teams. Cut through the AI noise, find the use cases that pay off, and leave with a plan you can execute.
+    </p>
+
+    <div class="ws-grid" style="margin-top:28px">
+
+      <div class="file">
+        <div class="file-head">
+          <span class="lights"><span class="light r"></span><span class="light y"></span><span class="light g"></span></span>
+          <span class="name">agenda<span class="ext">.md</span></span>
+          <span class="badge">// 1-day format</span>
+        </div>
+        <div class="file-body">
+          <ol class="agenda">
+            <li>
+              <span class="t">01</span>
+              <div><h3>Landscape &amp; reality check</h3>
+              <p>Models and vendors — Claude, GPT, Gemini, Grok — what works in production today and what's still hype.</p></div>
+            </li>
+            <li>
+              <span class="t">02</span>
+              <div><h3>Use-case discovery</h3>
+              <p>Map your processes and data; find high-value candidates for agents, RAG, document and speech AI.</p></div>
+            </li>
+            <li>
+              <span class="t">03</span>
+              <div><h3>Readiness &amp; risk</h3>
+              <p>Data, security, governance and compliance; build vs buy; vendor and partnership options.</p></div>
+            </li>
+            <li>
+              <span class="t">04</span>
+              <div><h3>AI in your SDLC</h3>
+              <p>Live demo of spec-driven, AI-assisted delivery with built-in testing and evaluation.</p></div>
+            </li>
+            <li>
+              <span class="t">05</span>
+              <div><h3>Roadmap</h3>
+              <p>Prioritised use cases, PoC shortlist, success metrics and a plan for the next 90 days.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="ws-side">
+        <div class="file">
+          <div class="file-head">
+            <span class="lights"><span class="light r"></span><span class="light y"></span><span class="light g"></span></span>
+            <span class="name">formats<span class="ext">.yaml</span></span>
+          </div>
+          <div class="file-body">
+            <div class="formats">
+              <div><span class="k">executive briefing</span><span class="d">½ day · leadership</span></div>
+              <div><span class="k">discovery workshop</span><span class="d">1 day · cross-functional</span></div>
+              <div><span class="k">deep dive</span><span class="d">2 days · adds a PoC sketch on your data</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="file">
+          <div class="file-head">
+            <span class="lights"><span class="light r"></span><span class="light y"></span><span class="light g"></span></span>
+            <span class="name">output<span class="ext">.md</span></span>
+          </div>
+          <div class="file-body">
+            <ul class="bullets plain">
+              <li>prioritised AI use-case map</li>
+              <li>readiness &amp; risk assessment</li>
+              <li>reference architecture sketch</li>
+              <li>90-day roadmap &amp; PoC shortlist</li>
+            </ul>
+          </div>
+        </div>
+
+        <a class="btn primary" href="#contact" style="justify-content:space-between">
+          <span>$ book --workshop</span>
+          <span class="arr">→</span>
+        </a>
+        <p class="ws-note">On-site or remote · tailored to your industry</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== DOMAINS ============== -->
+<section id="domains" class="section">
+  <div class="wrap">
+    <div class="label">domains.yaml</div>
+    <h2><span class="gt">&gt;</span>Industries I've worked in</h2>
+    <p class="lead" style="margin-top:10px">
+      Architecture is domain work. These are the industries I've delivered in, and the problems I've solved there.
+    </p>
+
+    <div class="domains" style="margin-top:28px">
+      <div class="dom">
+        <h3>Insurance</h3>
+        <ul class="bullets">
+          <li>claim processing</li>
+          <li>underwriting</li>
+          <li>partner data integration</li>
+          <li>structured &amp; unstructured document processing</li>
+          <li>data governance &amp; MDM</li>
+          <li>data labelling &amp; ML</li>
+        </ul>
+      </div>
+      <div class="dom">
+        <h3>Retail</h3>
+        <ul class="bullets">
+          <li>customer 360 &amp; CDP</li>
+          <li>advanced analytics</li>
+          <li>supply chain optimisation</li>
+          <li>fraud detection</li>
+          <li>golden records</li>
+          <li>data quality &amp; cleansing</li>
+        </ul>
+      </div>
+      <div class="dom">
+        <h3>Oil &amp; Gas</h3>
+        <ul class="bullets">
+          <li>OSDU data platform</li>
+        </ul>
+        <h3 style="margin-top:18px">Travel</h3>
+        <ul class="bullets">
+          <li>recommender systems</li>
+        </ul>
+        <h3 style="margin-top:18px">ITOM</h3>
+        <ul class="bullets">
+          <li>network management &amp; analysis</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dom-more">
+      <span class="k">also:</span>
+      <span class="chip">Healthcare</span>
+      <span class="chip">Energy</span>
+      <span class="chip">E-government</span>
+      <span class="chip">IoT</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ECOSYSTEM ============== -->
+<section id="ecosystem" class="section">
+  <div class="wrap">
+    <div class="label">ecosystem.yaml</div>
+    <h2><span class="gt">&gt;</span>Vendors, partners &amp; tools</h2>
+    <p class="lead" style="margin-top:10px">
+      Vendor-neutral advice backed by deep ecosystem experience. I work across the major AI, cloud and solution vendors, and help companies build partnerships with them.
+    </p>
+
+    <div class="file" style="margin-top:24px">
+      <div class="file-head">
+        <span class="lights"><span class="light r"></span><span class="light y"></span><span class="light g"></span></span>
+        <span class="name">ecosystem<span class="ext">.yaml</span></span>
+        <span class="badge">// vendor-neutral</span>
+      </div>
+      <div class="file-body">
+        <div class="yaml">
+          <div class="grp"><span class="c"># foundation models</span>
+<span class="k">ai_models:</span>
+  <span class="d">-</span> <span class="s">Anthropic Claude</span>
+  <span class="d">-</span> <span class="s">OpenAI GPT</span>
+  <span class="d">-</span> <span class="s">Google Gemini &amp; Nano Banana</span>
+  <span class="d">-</span> <span class="s">xAI Grok</span></div>
+          <div class="grp"><span class="c"># cloud &amp; data platforms</span>
+<span class="k">cloud:</span>
+  <span class="d">-</span> <span class="s">AWS</span>
+  <span class="d">-</span> <span class="s">Microsoft Azure</span>
+  <span class="d">-</span> <span class="s">Google Cloud</span>
+  <span class="d">-</span> <span class="s">Alibaba Cloud</span>
+  <span class="d">-</span> <span class="s">hybrid &amp; on-prem</span></div>
+          <div class="grp"><span class="c"># agents &amp; RAG</span>
+<span class="k">agentic:</span> <span class="d">[</span><span class="s">LangChain, AutoGen, Flowise, n8n, RAGFlow</span><span class="d">]</span></div>
+          <div class="grp"><span class="c"># spec-driven development</span>
+<span class="k">spec_driven:</span> <span class="d">[</span><span class="s">Kiro, Spec Kit, OpenSpec</span><span class="d">]</span></div>
+          <div class="grp"><span class="c"># AI testing &amp; observability</span>
+<span class="k">ai_quality:</span> <span class="d">[</span><span class="s">DeepEval, LangSmith, Langfuse</span><span class="d">]</span></div>
+          <div class="grp"><span class="c"># document &amp; speech AI</span>
+<span class="k">doc_voice:</span> <span class="d">[</span><span class="s">AWS Textract, Azure Document Intelligence,</span>
+             <span class="s">Whisper, OpenAI Realtime API</span><span class="d">]</span></div>
+          <div class="grp"><span class="c"># partnership consultancy</span>
+<span class="k">partnerships:</span>
+  <span class="d">-</span> <span class="s">AI vendor partnerships</span>
+  <span class="d">-</span> <span class="s">cloud &amp; solution vendor partnerships</span>
+  <span class="d">-</span> <span class="s">joint offerings &amp; go-to-market</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -716,7 +1112,46 @@
       <details class="q" open>
         <summary>
           <span class="num">01</span>
-          <span class="qtext"><span class="qprefix">Q:</span>Who is this training really for?</span>
+          <span class="qtext"><span class="qprefix">Q:</span>What happens in the AI consultancy workshop?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <span class="star">/**</span><br/>
+          <span class="star">&nbsp;*</span> We start with an honest look at the AI landscape, then work through your processes and data to find the use cases worth doing. We check readiness and risk, see spec-driven, AI-assisted delivery in action, and finish with a prioritised roadmap and a PoC shortlist. It runs as a half-day executive briefing, a one-day discovery workshop, or a two-day deep dive.<br/>
+          <span class="star">&nbsp;*/</span>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>
+          <span class="num">02</span>
+          <span class="qtext"><span class="qprefix">Q:</span>Do you build AI applications, or only advise?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <span class="star">/**</span><br/>
+          <span class="star">&nbsp;*</span> Both. I can architect, prototype and lead delivery alongside your team — RAG systems, agents and agentic workflows, document and speech AI — through to production, with testing, evaluation and AIOps in place.<br/>
+          <span class="star">&nbsp;*/</span>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>
+          <span class="num">03</span>
+          <span class="qtext"><span class="qprefix">Q:</span>What is spec-driven development, and why should we care?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <span class="star">/**</span><br/>
+          <span class="star">&nbsp;*</span> Instead of prompting an AI assistant ad hoc, the team writes and reviews a specification first, and AI agents implement against it. Tools like Kiro, Spec Kit and OpenSpec make that repeatable. You get the speed of AI-assisted coding with the traceability, review and quality of a real engineering process. I help teams adopt it with sensible guardrails.<br/>
+          <span class="star">&nbsp;*/</span>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>
+          <span class="num">04</span>
+          <span class="qtext"><span class="qprefix">Q:</span>Who is the architecture training really for?</span>
           <span class="toggle"></span>
         </summary>
         <div class="answer">
@@ -728,52 +1163,13 @@
 
       <details class="q">
         <summary>
-          <span class="num">02</span>
+          <span class="num">05</span>
           <span class="qtext"><span class="qprefix">Q:</span>How are consulting engagements structured?</span>
           <span class="toggle"></span>
         </summary>
         <div class="answer">
           <span class="star">/**</span><br/>
-          <span class="star">&nbsp;*</span> We usually start with a short discovery call, scope a focused engagement (a strategy sprint, an architecture review, a platform selection, etc.), and agree on either a fixed-scope project or a monthly retainer. I keep things small and senior — you work directly with me.<br/>
-          <span class="star">&nbsp;*/</span>
-        </div>
-      </details>
-
-      <details class="q">
-        <summary>
-          <span class="num">03</span>
-          <span class="qtext"><span class="qprefix">Q:</span>Do you work with specific cloud providers or stacks?</span>
-          <span class="toggle"></span>
-        </summary>
-        <div class="answer">
-          <span class="star">/**</span><br/>
-          <span class="star">&nbsp;*</span> I'm cloud-agnostic and tech-agnostic. I've worked across commercial and open-source platforms — what matters is what fits <em>your</em> constraints, not what's trendy. Recommendations come from your context, never from a vendor partnership.<br/>
-          <span class="star">&nbsp;*/</span>
-        </div>
-      </details>
-
-      <details class="q">
-        <summary>
-          <span class="num">04</span>
-          <span class="qtext"><span class="qprefix">Q:</span>Can the TA hiring program be customised for our company?</span>
-          <span class="toggle"></span>
-        </summary>
-        <div class="answer">
-          <span class="star">/**</span><br/>
-          <span class="star">&nbsp;*</span> Yes. The base program is solid, but most teams benefit from tailoring the rubrics and case studies to their actual roles, seniority levels, and tech stack. I run a short calibration session before delivery to make sure it lands.<br/>
-          <span class="star">&nbsp;*/</span>
-        </div>
-      </details>
-
-      <details class="q">
-        <summary>
-          <span class="num">05</span>
-          <span class="qtext"><span class="qprefix">Q:</span>Do you do speaking engagements or workshops?</span>
-          <span class="toggle"></span>
-        </summary>
-        <div class="answer">
-          <span class="star">/**</span><br/>
-          <span class="star">&nbsp;*</span> Yes — meetups, conferences, internal company days. Topics include data architecture, the engineer-to-architect transition, hiring data people, and pragmatic data strategy. Reach out with the date and audience and we'll see if it's a fit.<br/>
+          <span class="star">&nbsp;*</span> We usually start with a short discovery call, scope a focused engagement (a strategy sprint, an architecture or project review, a platform selection, an AI PoC, etc.), and agree on a fixed-scope project, a monthly retainer, or part-time consulting. I keep things small and senior — you work directly with me.<br/>
           <span class="star">&nbsp;*/</span>
         </div>
       </details>
@@ -781,6 +1177,45 @@
       <details class="q">
         <summary>
           <span class="num">06</span>
+          <span class="qtext"><span class="qprefix">Q:</span>Do you work with specific vendors, clouds or stacks?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <span class="star">/**</span><br/>
+          <span class="star">&nbsp;*</span> I work across AWS, Azure, Google Cloud and Alibaba Cloud, hybrid and on-prem, and across the major AI model providers. I know these ecosystems and their partner programs well, and I help companies build partnerships with them. Recommendations still come from <em>your</em> constraints, not from what's trendy or what a vendor wants.<br/>
+          <span class="star">&nbsp;*/</span>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>
+          <span class="num">07</span>
+          <span class="qtext"><span class="qprefix">Q:</span>Can the TA hiring program be customised for our company?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <span class="star">/**</span><br/>
+          <span class="star">&nbsp;*</span> Yes. The base program is solid, but most teams benefit from tailoring the rubrics and case studies to their actual roles, seniority levels, and tech stack. I run a short calibration session before delivery to make sure it lands. I can also run technical interviews on your behalf.<br/>
+          <span class="star">&nbsp;*/</span>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>
+          <span class="num">08</span>
+          <span class="qtext"><span class="qprefix">Q:</span>Do you do speaking engagements?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <span class="star">/**</span><br/>
+          <span class="star">&nbsp;*</span> Yes — meetups, conferences, internal company days. Topics include AI in the SDLC and spec-driven development, building AI applications that survive production, data architecture, the engineer-to-architect transition, hiring data people, and pragmatic data strategy. Reach out with the date and audience and we'll see if it's a fit.<br/>
+          <span class="star">&nbsp;*/</span>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>
+          <span class="num">09</span>
           <span class="qtext"><span class="qprefix">Q:</span>What's the best way to start?</span>
           <span class="toggle"></span>
         </summary>
@@ -863,7 +1298,7 @@
       <div>
         <h4>$ cat README.md</h4>
         <p style="font-family:var(--mono);color:var(--fg-3);font-size:12px;line-height:1.7;margin:0">
-          Independent Data/IT Architect &amp; Technology Consultant. Helping teams build clearer architecture, sharper strategy, and stronger people.
+          Independent Data, AI &amp; IT Architect and Technology Consultant. Helping teams ship AI that works, clearer architecture, sharper strategy, and stronger people.
         </p>
       </div>
       <div>
@@ -871,6 +1306,9 @@
         <ul>
           <li><a href="#about">about</a></li>
           <li><a href="#services">services</a></li>
+          <li><a href="#workshop">ai workshop</a></li>
+          <li><a href="#domains">domains</a></li>
+          <li><a href="#ecosystem">ecosystem</a></li>
           <li><a href="#training">training</a></li>
           <li><a href="#faq">faq</a></li>
           <li><a href="#contact">contact</a></li>
@@ -886,8 +1324,8 @@
       </div>
     </div>
     <div class="bottom">
-      <span class="status"><span class="dot"></span> online · v1.0.0 · Oleh Hrynyk</span>
-      <span>© 2026 — built with care, hosted on Carrd</span>
+      <span class="status"><span class="dot"></span> online · v2.0.0 · Oleh Hrynyk</span>
+      <span>© 2026 — built with care, hosted on GitHub Pages</span>
     </div>
   </div>
 </footer>
