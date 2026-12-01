@@ -468,7 +468,7 @@
       desc: 'open my CV',
       run: () => {
         printHTML(`<div class="line">opening <span class="b">cv.pdf</span> in a new tab… <span class="ok">ok</span></div>`);
-        window.open('https://docs.google.com/document/d/1nlnDSUZu5z8SKlN_kz5za6weRl7jEG65/edit?usp=sharing&ouid=117466674260343764299&rtpof=true&sd=true', '_blank', 'noopener');
+        window.open('https://docs.google.com/document/d/1nlnDSUZu5z8SKlN_kz5za6weRl7jEG65/edit?usp=share_link&ouid=117466674260343764299&rtpof=true&sd=true', '_blank', 'noopener');
       },
     },
     agenda: {
@@ -765,7 +765,7 @@ ${foot ? `<div class="line">&nbsp;</div><div class="line dim">${foot}</div>` : '
   <div class="k">email</div><div class="v"><a href="mailto:${EMAIL}">${EMAIL}</a></div>
   <div class="k">linkedin</div><div class="v"><a href="https://www.linkedin.com/in/oleh-hrynyk-47020520/" target="_blank" rel="noopener">/in/oleh-hrynyk-47020520</a></div>
   <div class="k">github</div><div class="v"><a href="https://github.com/olehhrynyk" target="_blank" rel="noopener">github.com/olehhrynyk</a></div>
-  <div class="k">cv</div><div class="v"><a href="https://docs.google.com/document/d/1nlnDSUZu5z8SKlN_kz5za6weRl7jEG65/edit?usp=sharing&amp;ouid=117466674260343764299&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">open CV (Google Doc)</a></div>
+  <div class="k">cv</div><div class="v"><a href="https://docs.google.com/document/d/1nlnDSUZu5z8SKlN_kz5za6weRl7jEG65/edit?usp=share_link&amp;ouid=117466674260343764299&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">open CV (Google Doc)</a></div>
 </div>`;
   }
 
